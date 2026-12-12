@@ -160,53 +160,87 @@ footer{margin-top:clamp(60px,9vw,100px);background:var(--sun);color:#1f2a44;padd
   const hospThumb = `<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="s2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bae6fd"/><stop offset="1" stop-color="#f0fdf4"/></linearGradient></defs><rect width="320" height="180" fill="url(#s2)"/><g fill="#fff"><circle cx="40" cy="40" r="14"/><circle cx="58" cy="34" r="18"/><circle cx="78" cy="42" r="13"/></g><rect y="150" width="320" height="30" fill="#86efac"/><g transform="translate(120 52)"><rect width="130" height="98" rx="10" fill="#fff" stroke="#0284c7" stroke-width="4"/><rect x="52" y="-22" width="26" height="30" rx="6" fill="#fff" stroke="#0284c7" stroke-width="4"/><path d="M65 -16 V2 M56 -7 H74" stroke="#f43f5e" stroke-width="6" stroke-linecap="round"/><g fill="#38bdf8"><rect x="16" y="20" width="22" height="20" rx="4"/><rect x="54" y="20" width="22" height="20" rx="4"/><rect x="92" y="20" width="22" height="20" rx="4"/><rect x="16" y="52" width="22" height="20" rx="4"/><rect x="92" y="52" width="22" height="20" rx="4"/></g><rect x="52" y="60" width="26" height="38" rx="5" fill="#0284c7"/></g><g transform="translate(66 104)"><path d="M0 -36 C0 -36 24 -8 24 8 A24 24 0 1 1 -24 8 C-24 -8 0 -36 0 -36Z" fill="#38bdf8" stroke="#0284c7" stroke-width="3"/><circle cx="-7" cy="6" r="3" fill="#0f172a"/><circle cx="7" cy="6" r="3" fill="#0f172a"/><path d="M-6 14 Q0 20 6 14" stroke="#0369a1" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="-12" cy="-4" rx="3" ry="6" fill="#bae6fd" transform="rotate(-20 -12 -4)"/></g><g transform="translate(270 128)"><circle r="12" fill="#ef4444"/><path d="M0 -12 q4 -8 10 -6" stroke="#4fb25a" stroke-width="3" fill="none"/></g></svg>`;
   const bookThumb = c => `<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="${c}"/><g transform="translate(160 96)"><path d="M-70 -46 Q-35 -58 0 -40 V52 Q-35 36 -70 46Z" fill="#fff"/><path d="M70 -46 Q35 -58 0 -40 V52 Q35 36 70 46Z" fill="#f3f6fb"/><path d="M0 -40V52" stroke="#1f2a44" stroke-width="3"/><g stroke="#c9d3e3" stroke-width="4" stroke-linecap="round"><path d="M-56 -22h40M-56 -6h40M-56 10h30M16 -22h40M16 -6h40M16 10h30"/></g></g><g fill="#ffc83d"><path d="M60 40l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z"/><path d="M262 34l3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1z"/></g></svg>`;
 
-  // الألعاب – لإضافة لعبة جديدة انسخي عنصراً وعدّلي الاسم والملف والنصوص
-  const games = [
-    {name:"صديقة الشمس", file:"projects/sun-friend.html", thumb:sunThumb,
-     category:"مغامرة وأسئلة", skill:"فهم القصة",
+  const gameThumb = c => `<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="${c}"/><g transform="translate(160 92)"><rect x="-78" y="-34" width="156" height="76" rx="38" fill="#fff" stroke="#1f2a44" stroke-width="4"/><path d="M-44 -12v28M-58 2h28" stroke="#1f2a44" stroke-width="8" stroke-linecap="round"/><circle cx="34" cy="-6" r="9" fill="#ff5d5d"/><circle cx="54" cy="12" r="9" fill="#3ba7e8"/></g><g fill="#ffc83d" stroke="#1f2a44" stroke-width="2"><path d="M54 34l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z"/><path d="M266 30l4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z"/></g></svg>`;
+
+  // المحتوى يُقرأ من جدول جوجل «محتوى موقع أ. لولوة». ضعي هنا رابط CSV المنشور من الجدول.
+  const SHEET_CSV = "";
+
+  // نسخة احتياطية تظهر إذا لم يتوفر الجدول
+  const fallback = [
+    {type:"لعبة", name:"صديقة الشمس", category:"مغامرة وأسئلة", skill:"فهم القصة",
      idea:"نطلق الطيور بالمقلاع لنفتح صناديق الأسئلة الذهبية.",
-     desc:"مغامرة من أربع مراحل يجيب فيها الطفل عن أسئلة قصة «صديقة الشمس» عن الزهرة والشمس وفصول السنة، ويسمع كل سؤال بصوت عالٍ."},
-    {name:"علي ولمعة في المستشفى", file:"projects/ali-jaber-hospital.html", thumb:hospThumb,
-     category:"ثماني ألعاب صغيرة", skill:"الصحة والنظافة",
+     desc:"مغامرة من أربع مراحل يجيب فيها الطفل عن أسئلة قصة «صديقة الشمس» عن الزهرة والشمس وفصول السنة، ويسمع كل سؤال بصوت عالٍ.",
+     link:"projects/sun-friend.html"},
+    {type:"لعبة", name:"علي ولمعة في المستشفى", category:"ثماني ألعاب صغيرة", skill:"الصحة والنظافة",
      idea:"نرافق علي وقطرة الماء «لمعة» في زيارته لمستشفى جابر.",
-     desc:"ألعاب قصيرة متنوعة: نرتّب أحداث القصة، ونطارد الجراثيم بالصابون، ونختار الطعام الصحي، ونجد الطريق في المتاهة."}
+     desc:"ألعاب قصيرة متنوعة: نرتّب أحداث القصة، ونطارد الجراثيم بالصابون، ونختار الطعام الصحي، ونجد الطريق في المتاهة.",
+     link:"projects/ali-jaber-hospital.html"}
   ];
+  const thumbs = {"projects/sun-friend.html":sunThumb, "projects/ali-jaber-hospital.html":hospThumb};
+  const cols = {"النوع":"type","الاسم":"name","التصنيف":"category","المهارة":"skill","الفكرة":"idea","الوصف":"desc","الرابط":"link","إظهار":"show"};
 
-  // القصص – أضيفي كل قصة هنا عندما تصبح جاهزة، مثلاً:
-  // {name:"اسم القصة", file:"stories/story-1.html", idea:"فكرة القصة في سطر", age:"٤–٥ سنوات"}
-  const stories = [];
-
-  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const safe = u => { u = String(u||"").trim(); return /^https:\/\//i.test(u) || /^[\w\-\/]+\.html$/.test(u) ? u : "#"; };
   const colors = ["#ffe39a","#bfe3fb","#ffc9c9","#c9eccb"];
 
-  document.getElementById("games-grid").innerHTML = games.map(g => `
-    <article class="card">
-      <a class="thumb" href="${esc(g.file)}" aria-label="${esc(g.name)}">${g.thumb}</a>
-      <div class="body">
-        <div class="chips"><span class="c1">${esc(g.category)}</span><span class="c2">${esc(g.skill)}</span></div>
-        <h3>${esc(g.name)}</h3>
-        <p class="idea"><b>الفكرة:</b> ${esc(g.idea)}</p>
-        <p class="desc">${esc(g.desc)}</p>
-        <a class="play" href="${esc(g.file)}">هيا نلعب</a>
-      </div>
-    </article>`).join("");
+  function parseCSV(t) {
+    const rows = []; let row = [], f = "", q = false;
+    for (let i = 0; i < t.length; i++) {
+      const ch = t[i];
+      if (q) { if (ch === '"') { if (t[i+1] === '"') { f += '"'; i++; } else q = false; } else f += ch; }
+      else if (ch === '"') q = true;
+      else if (ch === ",") { row.push(f); f = ""; }
+      else if (ch === "\n" || ch === "\r") { if (ch === "\r" && t[i+1] === "\n") i++; row.push(f); rows.push(row); row = []; f = ""; }
+      else f += ch;
+    }
+    if (f || row.length) { row.push(f); rows.push(row); }
+    const head = (rows.shift() || []).map(h => cols[h.trim()] || h.trim());
+    return rows.filter(r => r.some(x => x.trim())).map(r => Object.fromEntries(head.map((h,i) => [h, (r[i]||"").trim()])));
+  }
 
-  document.getElementById("stories-grid").innerHTML = stories.length
-    ? stories.map((s,i) => `
+  function render(items) {
+    items = items.filter(x => x.name && x.show !== "لا");
+    const games = items.filter(x => x.type !== "قصة");
+    const stories = items.filter(x => x.type === "قصة");
+
+    document.getElementById("games-grid").innerHTML = games.map((g,i) => `
       <article class="card">
-        <a class="thumb" href="${esc(s.file)}" aria-label="${esc(s.name)}">${bookThumb(colors[i % colors.length])}</a>
+        <a class="thumb" href="${esc(safe(g.link))}" aria-label="${esc(g.name)}">${thumbs[g.link] || gameThumb(colors[i % colors.length])}</a>
         <div class="body">
-          <div class="chips"><span class="c2">قصة قصيرة</span>${s.age?`<span class="c1">${esc(s.age)}</span>`:""}</div>
-          <h3>${esc(s.name)}</h3>
-          <p class="desc">${esc(s.idea)}</p>
-          <a class="play read" href="${esc(s.file)}">اقرأ القصة</a>
+          <div class="chips">${g.category?`<span class="c1">${esc(g.category)}</span>`:""}${g.skill?`<span class="c2">${esc(g.skill)}</span>`:""}</div>
+          <h3>${esc(g.name)}</h3>
+          ${g.idea?`<p class="idea"><b>الفكرة:</b> ${esc(g.idea)}</p>`:""}
+          ${g.desc?`<p class="desc">${esc(g.desc)}</p>`:""}
+          <a class="play" href="${esc(safe(g.link))}">هيا نلعب</a>
         </div>
-      </article>`).join("")
-    : colors.slice(0,3).map(c => `
-      <article class="card soon">
-        <div class="thumb">${bookThumb(c)}</div>
-        <div class="body"><span class="tagline">قريباً</span><p class="desc">قصة جديدة في الطريق!</p></div>
       </article>`).join("");
+
+    document.getElementById("stories-grid").innerHTML = stories.length
+      ? stories.map((s,i) => `
+        <article class="card">
+          <a class="thumb" href="${esc(safe(s.link))}" aria-label="${esc(s.name)}">${bookThumb(colors[i % colors.length])}</a>
+          <div class="body">
+            <div class="chips"><span class="c2">${esc(s.category || "قصة قصيرة")}</span>${s.skill?`<span class="c1">${esc(s.skill)}</span>`:""}</div>
+            <h3>${esc(s.name)}</h3>
+            ${s.idea?`<p class="idea"><b>الفكرة:</b> ${esc(s.idea)}</p>`:""}
+            ${s.desc?`<p class="desc">${esc(s.desc)}</p>`:""}
+            <a class="play read" href="${esc(safe(s.link))}">اقرأ القصة</a>
+          </div>
+        </article>`).join("")
+      : colors.slice(0,3).map(c => `
+        <article class="card soon">
+          <div class="thumb">${bookThumb(c)}</div>
+          <div class="body"><span class="tagline">قريباً</span><p class="desc">قصة جديدة في الطريق!</p></div>
+        </article>`).join("");
+  }
+
+  render(fallback);
+  if (SHEET_CSV) {
+    fetch(SHEET_CSV + (SHEET_CSV.includes("?") ? "&" : "?") + "t=" + Date.now())
+      .then(r => r.ok ? r.text() : Promise.reject())
+      .then(t => { const items = parseCSV(t); if (items.length) render(items); })
+      .catch(() => {});
+  }
 
   document.getElementById("yr").textContent = String(new Date().getFullYear()).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
 }
